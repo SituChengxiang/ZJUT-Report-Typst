@@ -1,0 +1,190 @@
+/* =====================================================================
+   打印样式表：给「对话记录」这类中英混排的技术文档用
+   目标：A4 纵向、留白舒服、代码和表格不跨页断得难看、黑白打印也清楚
+   用法：浏览器打开导出的 HTML -> Ctrl/Cmd+P -> 目标「另存为 PDF」，
+        纸张 A4、边距「默认」、比例 100%、勾「背景图形」
+   ===================================================================== */
+
+@page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+}
+
+:root {
+    --ink:        #1c2126;
+    --ink-soft:   #4a525a;
+    --ink-faint:  #8b949c;
+    --rule:       #dfe3e7;
+    --accent:     #1f5c8b;
+    --accent-2:   #b3121b;
+    --code-bg:    #f6f8fa;
+    --table-head: #eef2f6;
+    --serif: "Noto Serif CJK SC", "Source Han Serif CN", "Songti SC",
+             "Sarasa Serif CL", serif;
+    --sans:  "Noto Sans CJK SC", "Source Han Sans CN", "PingFang SC",
+             "Sarasa Mono CL", "Microsoft YaHei", sans-serif;
+    --mono:  "Sarasa Mono CL", "JetBrains Mono", "DejaVu Sans Mono",
+             "Consolas", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+    margin: 0 auto;
+    max-width: 168mm;
+    font-family: var(--sans);
+    font-size: 10.2pt;
+    line-height: 1.72;
+    color: var(--ink);
+    text-align: justify;
+    hyphens: auto;
+}
+
+/* ---------- 封面区：文档标题 ---------- */
+h1 {
+    font-family: var(--serif);
+    font-size: 19pt;
+    line-height: 1.35;
+    margin: 0 0 .4em;
+    padding-bottom: .35em;
+    border-bottom: 2.5pt solid var(--accent);
+    page-break-before: avoid;
+}
+
+h2 {
+    font-family: var(--serif);
+    font-size: 13.2pt;
+    margin: 1.9em 0 .6em;
+    padding-left: .55em;
+    border-left: 3.5pt solid var(--accent);
+    page-break-after: avoid;
+}
+
+h3 {
+    font-size: 11.2pt;
+    margin: 1.5em 0 .45em;
+    color: var(--ink);
+    page-break-after: avoid;
+}
+
+h2 + p, h3 + p { margin-top: 0; }
+
+p { margin: .55em 0; }
+strong { color: #12181d; }
+em { color: var(--ink-soft); }
+
+/* 引言块：用来放「我问」，左侧一条细线 + 淡底 */
+blockquote {
+    margin: .9em 0;
+    padding: .5em .9em;
+    border-left: 3pt solid var(--accent-2);
+    background: #fbf6f6;
+    color: #3a2f30;
+    text-align: left;
+    page-break-inside: avoid;
+}
+blockquote p { margin: .25em 0; }
+
+/* ---------- 代码 ---------- */
+code, pre {
+    font-family: var(--mono);
+    font-variant-ligatures: none;
+}
+
+code {
+    font-size: 8.9pt;
+    background: var(--code-bg);
+    border: .4pt solid #e2e7ec;
+    border-radius: 2.5pt;
+    padding: .08em .32em;
+}
+
+pre {
+    font-size: 8.5pt;
+    line-height: 1.55;
+    background: var(--code-bg);
+    border: .5pt solid var(--rule);
+    border-left: 2.5pt solid var(--accent);
+    border-radius: 2pt;
+    padding: .62em .85em;
+    overflow-x: hidden;
+    white-space: pre-wrap;      /* 长行折行，宁可折也不要横向溢出页边 */
+    word-break: break-word;
+    page-break-inside: avoid;
+}
+pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+
+/* ---------- 表格 ---------- */
+table {
+    width: 100%;
+    margin: .9em 0 1.1em;
+    border-collapse: collapse;
+    font-size: 8.9pt;
+    page-break-inside: avoid;
+}
+
+thead th {
+    background: var(--table-head);
+    border-top: 1pt solid var(--ink-soft);
+    border-bottom: 1pt solid var(--ink-soft);
+    padding: .38em .5em;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+tbody td {
+    border-bottom: .4pt solid var(--rule);
+    padding: .34em .5em;
+    vertical-align: top;
+}
+
+tbody tr:last-child td { border-bottom: 1pt solid var(--ink-soft); }
+td:nth-child(n+2), th:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+td:first-child, th:first-child { text-align: left; }
+
+/* 表格文字别被 justify 拉开 */
+table { text-align: left; }
+
+/* ---------- 列表 ---------- */
+ul, ol { margin: .5em 0 .8em; padding-left: 1.5em; }
+li { margin: .22em 0; }
+li::marker { color: var(--accent); }
+
+/* ---------- 分隔线与其他 ---------- */
+hr {
+    border: 0;
+    border-top: .6pt solid var(--rule);
+    margin: 1.6em 0;
+}
+
+a { color: var(--accent); text-decoration: none; border-bottom: .4pt dotted var(--accent); }
+
+img { max-width: 100%; }
+
+/* 图片单独成页时更清楚 */
+figure { margin: 1em 0; text-align: center; page-break-inside: avoid; }
+figcaption { font-size: 8.6pt; color: var(--ink-faint); margin-top: .4em; }
+
+/* ---------- 打印专用微调 ---------- */
+@media print {
+    body { max-width: none; font-size: 10pt; }
+    h1 { font-size: 18pt; }
+    a { color: var(--ink); border-bottom: 0; }
+    /* 一级章节从新页开始，交作业时翻页干净 */
+    h2 { page-break-before: opt-in; }
+    pre, table, blockquote { page-break-inside: avoid; }
+}
+
+/* 屏幕预览时给个纸感背景 */
+@media screen {
+    body {
+        background: #fff;
+        padding: 22mm 18mm;
+        box-shadow: 0 0 0 1px var(--rule), 0 6px 26px rgba(0,0,0,.07);
+        margin: 10mm auto;
+        max-width: 200mm;
+    }
+}

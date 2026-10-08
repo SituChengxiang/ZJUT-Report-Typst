@@ -1,4 +1,4 @@
-# BUPT-Report-Typst
+# ZJUT-Report-Typst
 这里是专为北邮同学们打造的实验报告模板～（是根据DSP实验制作的！）
 
 首页自带北邮LOGO和优雅的个人信息栏，~~不过LOGO有点糊，~~找机会在更新吧……😅
@@ -25,7 +25,7 @@ Fix:
 
 使用样例：
 ```typst
-#import "@preview/simple-bupt-report:0.1.1": experiment-report
+#import "@preview/simple-zjut-report:0.1.1": experiment-report
 
 #show: doc => experiment-report(
   title: "《信号处理实验》实验报告",

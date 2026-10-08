@@ -3,14 +3,14 @@
   align(center)[
     #v(4em)
     // 第一行：学年学期
-    #text(size: 22pt, font: "STZhongsong", weight: "bold")[#semester]
+    #text(size: 22pt, font: "FZXiaoBiaoSong-B05", weight: "bold")[#semester]
 
     // 第二行：实验报告标题
-    #text(size: 22pt, font: "STZhongsong", weight: "bold")[#title]
+    #text(size: 22pt, font: "FZXiaoBiaoSong-B05", weight: "bold")[#title]
     #v(4.5em)
 
     // Logo
-    #image("assets/bupt-logo.jpg", width: 40%)
+    #image("assets/zjut-logo.svg", width: 40%)
     #v(8em)
 
     // 学生信息表格
@@ -18,7 +18,7 @@
       grid(
         columns: (auto, auto),
         align(right)[
-          #text(font: "STSong", size: 14pt)[#label]
+          #text(font: "Source Han Serif SC", size: 14pt)[#label]
         ],
         [
           #box(width: 180pt)[
@@ -27,7 +27,7 @@
                 #line(length: 180pt)
               ]
               #align(center)[
-                #text(font: "STSong", size: 14pt)[#content]
+                #text(font: "Source Han Serif SC", size: 14pt)[#content]
               ]
             ]
           ]

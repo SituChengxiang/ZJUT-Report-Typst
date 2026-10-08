@@ -1,4 +1,4 @@
-#import "@preview/simple-bupt-report:0.1.1": experiment-report
+#import "../lib.typ": experiment-report
 
 #show: doc => experiment-report(
   title: "《信号处理实验》实验报告",
@@ -34,7 +34,7 @@
 如@bupt-logo ，写明实验步骤，简明扼要。 
 
 #figure(
-  image("../assets/bupt-logo.jpg",width: 30%),
+  image("../assets/zjut-logo.svg",width: 30%),
   caption: "BUPT校徽"
 ) <bupt-logo>
 

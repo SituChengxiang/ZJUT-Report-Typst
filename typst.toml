@@ -1,12 +1,12 @@
 [package]
-name = "simple-bupt-report"
+name = "simple-zjut-report"
 version = "0.1.1"
 entrypoint = "lib.typ"
 authors = ["April <@zhao-leo>"]
 license = "MIT"
-description = "一份简单的北邮实验报告模板 Simple BUPT Report"
-repository = "https://github.com/zhao-leo/BUPT-Report-Typst"
-keywords = ["homework", "report", "university", "bupt"]
+description = "一份简单的北邮实验报告模板 Simple ZJUT Report"
+repository = "https://github.com/zhao-leo/ZJUT-Report-Typst"
+keywords = ["homework", "report", "university", "zjut"]
 categories = ["report"]
 exclude = ["template/main.pdf",".gitignore"]
 
