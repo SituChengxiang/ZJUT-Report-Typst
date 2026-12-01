@@ -1,6 +1,38 @@
 // 设置页面格式
 #import "cover.typ": generate-cover
 
+// 三线表：顶线 1.2pt、表头分隔线 0.5pt、底线 1.2pt，无竖线；
+// 单元格内容自动垂直居中（horizon），水平对齐可传单个值或按列数组。
+// 用法：
+//   #three-line-table(
+//     columns: (auto, 1fr),
+//     head: ([*文件*], [*作用*]),
+//     [task2_foxli.py], [全部计算],
+//   )
+// 注意：参数都带默认值才能按名传参（columns: …、head: …）；
+// 无默认值的参数是位置参数，写成 header: 会报 "argument is positional"。
+#let three-line-table(
+  columns: auto,
+  head: (),
+  align: start,
+  inset: (x: 6pt, y: 4pt),
+  ..rows,
+) = table(
+  columns: columns,
+  stroke: none,
+  inset: inset,
+  align: (x, y) => (
+    if type(align) == array { align.at(x, default: start) } else { align }
+  ) + horizon,
+  table.hline(stroke: 1.2pt),
+  table.header(..head),
+  table.hline(stroke: 0.5pt),
+  ..rows,
+  table.hline(stroke: 1.2pt),
+)
+
+// 个人报告 / 小组报告共用：mode 取 "individual"（默认）或 "group"。
+// 空字段整行跳过，不做 class↔course、student-id↔group 的借用回退。
 #let experiment-report(
   title: "",
   semester: "",
@@ -8,6 +40,9 @@
   student-id: "",
   class: "",
   date: "",
+  mode: "individual",
+  course: "",
+  group: "",
   body,
 ) = {
   
@@ -23,6 +58,11 @@
     lang: "zh"
   )
   set par(first-line-indent: (amount:2em,all:true), leading: 1.2em)
+
+  // 表格内文字比正文小一号（正文 12pt、图注 9pt）
+  show table: set text(size: 10pt)
+  // 公式编号独占右侧位置；略缩小公式，避免长单行公式与编号重叠。
+  show math.equation: set text(size: 11pt)
   
   // 封面页
   generate-cover(
@@ -32,6 +72,9 @@
     name,
     student-id,
     date,
+    mode: mode,
+    course: course,
+    group: group,
   )
 
   // 图表标题样式
@@ -101,8 +144,11 @@
       ),
       radius: 2pt,
       inset: (x: .85em, y: .62em),
-      breakable: false,
-    )[#align(left)[#it]]
+      // 长代码块不许跨页时会把整页顶空，这里放开成 true。
+      breakable: true,
+    )[
+      #align(left)[#it]
+    ]
   }
 
   // 主体文档
